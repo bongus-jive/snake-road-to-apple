@@ -1,0 +1,10 @@
+{
+  "frameGrid": {
+    "size": [ 32, 32 ],
+    "dimensions": [ 2, 2 ],
+    "names": [
+      [ "head", "tail" ],
+      [ "apple", "special" ]
+    ]
+  }
+}

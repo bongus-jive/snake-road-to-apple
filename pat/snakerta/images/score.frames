@@ -1,0 +1,9 @@
+{
+  "frameGrid": {
+    "size": [ 19, 27 ],
+    "dimensions": [ 10, 1 ]
+  },
+  "frameList": {
+    "score": [ 0, 27, 114, 54 ]
+  }
+}
