@@ -1,3 +1,6 @@
+require "/pat/snakerta/AchievementManager.lua"
+require "/pat/snakerta/CheckAchievements.lua"
+
 local T_HEAD, T_TAIL, T_APPLE, T_SPECIAL = "Head", "Tail", "Apple", "Special"
 local D_UP, D_DOWN, D_LEFT, D_RIGHT = "Up", "Down", "Left", "Right"
 local S_MENU, S_PLAYING = "Menu", "Playing"
@@ -5,6 +8,8 @@ local S_MENU, S_PLAYING = "Menu", "Playing"
 function init()
   Seconds = 0
   Rng = sb.makeRandomSource()
+
+  Achievements:init()
 
   Canvas = widget.bindCanvas("canvas")
   local cSize = Canvas:size()
@@ -48,6 +53,14 @@ function update(dt)
   if Dismiss then return pane.dismiss() end
 
   Seconds = Seconds + dt
+
+  checkAchievements()
+  Achievements:update()
+
+  local unlocks = Achievements:pullUnlocks()
+  if #unlocks > 0 then
+    -- pane.playSound("/sfx/cinematics/quest_event.ogg")
+  end
   
   if GameState == S_PLAYING then
     CanTurn = true
