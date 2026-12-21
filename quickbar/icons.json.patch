@@ -4,7 +4,7 @@
     "path": "/items/pat:snakerta",
     "value": {
       "label": "Snake: Road to apple",
-      "icon": "/pat/snakerta/quickbar.png",
+      "icon": "/pat/snakerta/images/quickbar.png",
       "weight": 3,
       "action": [ "pane", "/pat/snakerta/srta.config" ]
     }
