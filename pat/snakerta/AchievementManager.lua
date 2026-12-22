@@ -63,7 +63,12 @@ function Achievements:load()
     local byte = B64[packed:sub(i, i)]
     for bit = 0, 5 do
       if n > count then return end
-      self.list[n].unlocked = ((byte >> bit) & 1) == 1
+
+      local a = self.list[n]
+      if a then
+        a.unlocked = ((byte >> bit) & 1) == 1
+      end
+
       n = n + 1
     end
   end
@@ -75,7 +80,8 @@ function Achievements:save()
   for i = 1, #self.list, 6 do
     local v = 0
     for bit = 0, 5 do
-      if self.list[i + bit].unlocked then
+      local a = self.list[i + bit]
+      if a and a.unlocked then
         v = v | (1 << bit)
       end
     end
