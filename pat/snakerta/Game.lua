@@ -17,6 +17,10 @@ function Game:init(canvasName)
   self.canvas = widget.bindCanvas(canvasName)
   local cSize = self.canvas:size()
 
+  self.delta = config.getParameter("data.delta", 12)
+  self.tick = 0
+  self.dt = 0
+
   self.seconds = 0
   self.rng = sb.makeRandomSource()
 
@@ -56,6 +60,12 @@ function Game:init(canvasName)
 end
 
 function Game:update(dt)
+  self.dt = self.dt + dt
+  self.tick = self.tick + 1
+  if self.tick < self.delta then return end
+  dt = self.dt
+  self.tick, self.dt = 0, 0
+  
   if self.dismiss then return pane.dismiss() end
   self.seconds = self.seconds + dt
 
