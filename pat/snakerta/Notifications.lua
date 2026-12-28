@@ -122,6 +122,6 @@ local function easeInOut(ratio, initial, delta)
 end
 
 function Notifications:setSlotProgress(slot, progress)
-  local tx = slot.X + easeInOut(progress, 0, self.width * progress)
+  local tx = slot.X + easeInOut(progress, 0, self.width)
   widget.setPosition(slot.name, { tx, slot.Y })
 end
