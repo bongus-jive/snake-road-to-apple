@@ -16,10 +16,10 @@ function update(dt)
   Achievements:update()
 
   local unlocks = Achievements:pullUnlocks()
-  local unlockCount = #unlocks
-  if unlockCount > 0 then
+  if #unlocks > 0 then
     for i, v in ipairs(unlocks) do
-      Notifications:addQueue(v.title, v.description, v.icon, i == unlockCount)
+      updateAchievementListItem(v)
+      Notifications:addQueue(v.title, v.description, v.icon, i == 1)
     end
   end
 
