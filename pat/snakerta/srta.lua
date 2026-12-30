@@ -7,11 +7,29 @@ function init()
   Achievements:init()
   Notifications:init("notifications")
   Game:init("canvas")
+
+  AchievementWidgets = {}
+  
+  FillAchievementsCo = coroutine.wrap(function()
+    local w = "achievements.scroll.list"
+    widget.clearListItems(w)
+
+    for i, v in ipairs(Achievements.list) do
+      if (i % 100) == 0 then coroutine.yield() end
+      local id = widget.addListItem(w)
+      AchievementWidgets[v] = string.format("%s.%s", w, id)
+      updateAchievementListItem(v)
+    end
+    FillAchievementsCo = nil
+  end)
+
+  widget.setVisible("achievements", widget.getChecked("trophy"))
 end
 
 function update(dt)
   Game:update(dt)
 
+  if FillAchievementsCo then FillAchievementsCo() end
   checkAchievements()
   Achievements:update()
 
@@ -32,4 +50,20 @@ end
 
 function keyPressed(key, down)
   Game:keyPressed(key, down)
+end
+
+function updateAchievementListItem(ach)
+  local name = AchievementWidgets[ach]
+  if not name then return end
+  
+  widget.setVisible(name .. ".dark", not ach.unlocked)
+  widget.setImage(name .. ".icon", ach.icon)
+  widget.setText(name .. ".title", "^shadow;" .. ach.title)
+  widget.setText(name .. ".description", "^shadow;" .. ach.description)
+  widget.setFontColor(name .. ".title", ach.unlocked and "white" or "gray")
+  widget.setFontColor(name .. ".description", ach.unlocked and "lightgray" or "darkgray")
+end
+
+function trophyCheckbox()
+  widget.setVisible("achievements", widget.getChecked("trophy"))
 end
