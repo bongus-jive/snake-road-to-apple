@@ -57,7 +57,6 @@ function Game:init(canvasName)
   end
 
   self:setState(S_MENU)
-  self:render()
 end
 
 function Game:update(dt)
