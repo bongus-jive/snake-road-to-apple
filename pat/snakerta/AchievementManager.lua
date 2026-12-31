@@ -54,13 +54,13 @@ end
 
 function Achievements:load()
   local packed = player.getProperty(PROP)
-  if not packed then return end
+  if type(packed) ~= "string" then return end
 
   local count = #self.list
   local n = 1
 
   for i = 1, #packed do
-    local byte = B64[packed:sub(i, i)]
+    local byte = B64[packed:sub(i, i)] or 0
     for bit = 0, 5 do
       if n > count then return end
 
