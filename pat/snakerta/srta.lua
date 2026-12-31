@@ -1,17 +1,18 @@
 require "/pat/snakerta/Game.lua"
+require "/pat/snakerta/SlideWidgets.lua"
 require "/pat/snakerta/Notifications.lua"
 require "/pat/snakerta/AchievementManager.lua"
 require "/pat/snakerta/CheckAchievements.lua"
 
 function init()
   Achievements:init()
-  Notifications:init("notifications")
+  Notifications:init("achievements.notifications")
   Game:init("canvas")
 
   AchievementWidgets = {}
   
   FillAchievementsCo = coroutine.wrap(function()
-    local w = "achievements.scroll.list"
+    local w = "achievements.menu.scroll.list"
     widget.clearListItems(w)
 
     for i, v in ipairs(Achievements.list) do
@@ -23,11 +24,13 @@ function init()
     FillAchievementsCo = nil
   end)
 
-  widget.setVisible("achievements", widget.getChecked("trophy"))
+  SlideWidgets:add("achievements.menu", widget.getChecked("trophy"))
 end
 
 function update(dt)
   Game:update(dt)
+
+  SlideWidgets:update(dt)
 
   if FillAchievementsCo then FillAchievementsCo() end
   checkAchievements()
@@ -65,5 +68,5 @@ function updateAchievementListItem(ach)
 end
 
 function trophyCheckbox()
-  widget.setVisible("achievements", widget.getChecked("trophy"))
+  SlideWidgets:setState("achievements.menu", widget.getChecked("trophy"))
 end
