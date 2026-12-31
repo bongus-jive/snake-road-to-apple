@@ -8,6 +8,7 @@ local D_DOWN = "Down"
 local D_LEFT = "Left"
 local D_RIGHT = "Right"
 
+local S_SPLASH = "Splash"
 local S_MENU = "Menu"
 local S_PLAYING = "Playing"
 
@@ -33,9 +34,14 @@ function Game:init(canvasName)
     local size = root.imageSize(v)
     self.TileImages[k] = { v, { 0, 0, size[1], size[2] } }
   end
+
+  self.splashTimer = config.getParameter("data.splashTime")
+  self.splashImage = config.getParameter("data.splashImage")
+  local splashSize = root.imageSize(self.splashImage)
+  self.splashRect = { 0, 0, splashSize[1], splashSize[2] }
   
   self.backgroundImage = config.getParameter("data.background")
-  self.backgroundRect = { 0, 0, self.mapX * self.TileSize, self.mapY * self.TileSize }
+  self.canvasRect = { 0, 0, self.mapX * self.TileSize, self.mapY * self.TileSize }
   self.drawScale = self.TileSize / root.imageSize(self.backgroundImage)[1]
 
   local scoreFmt = config.getParameter("data.scoreImage")
@@ -56,7 +62,7 @@ function Game:init(canvasName)
     end
   end
 
-  self:setState(S_MENU)
+  self:setState(S_SPLASH)
 end
 
 function Game:update(dt)
@@ -67,7 +73,15 @@ function Game:update(dt)
   self.tick, self.dt = 0, 0
   
   if self.dismiss then return pane.dismiss() end
-  self.seconds = self.seconds + dt
+
+  if self.state == S_SPLASH then
+    self.splashTimer = self.splashTimer - dt
+    if self.splashTimer <= 0 then
+      self:setState(S_MENU)
+    end
+  else
+    self.seconds = self.seconds + dt
+  end
 
   if self.state == S_PLAYING then
     self.canTurn = true
@@ -79,12 +93,15 @@ end
 
 function Game:setState(state)
   self.state = state
-  local cfg = config.getParameter("data.states." .. state)
-
+  
   self.map = {}
+  self.sprites = {}
   for x = 1, self.mapX do
     self.map[x] = {}
   end
+
+  local cfg = config.getParameter("data.states." .. state)
+  if not cfg then return end
 
   for tile, list in pairs(cfg.tiles) do
     for _, pos in ipairs(list) do
@@ -92,7 +109,6 @@ function Game:setState(state)
     end
   end
 
-  self.sprites = {}
   for k, v in pairs(cfg.sprites) do
     local p = v.position
     p[1], p[2] = p[1] * self.drawScale, p[2] * self.drawScale
@@ -218,9 +234,16 @@ function Game:turnHead(dir, block)
   self.canTurn = false
 end
 
+
 function Game:render()
   self.canvas:clear()
-  self.canvas:drawTiledImage(self.backgroundImage, { 0, 0 }, self.backgroundRect, self.drawScale)
+
+  if self.state == S_SPLASH then
+    self.canvas:drawImageRect(self.splashImage, self.splashRect, self.canvasRect)
+    return
+  end
+
+  self.canvas:drawTiledImage(self.backgroundImage, { 0, 0 }, self.canvasRect, self.drawScale)
 
   for x = 1, self.mapX do
     for y = 1, self.mapY do
