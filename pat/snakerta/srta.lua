@@ -4,6 +4,8 @@ require "/pat/snakerta/Notifications.lua"
 require "/pat/snakerta/AchievementManager.lua"
 require "/pat/snakerta/CheckAchievements.lua"
 
+local fmt = string.format
+
 function init()
   Achievements:init()
   Notifications:init("achievements.notifications")
@@ -18,13 +20,16 @@ function init()
     for i, v in ipairs(Achievements.list) do
       if (i % 100) == 0 then coroutine.yield() end
       local id = widget.addListItem(w)
-      AchievementWidgets[v] = string.format("%s.%s", w, id)
+      AchievementWidgets[v] = fmt("%s.%s", w, id)
       updateAchievementListItem(v)
     end
     FillAchievementsCo = nil
   end)
 
-  SlideWidgets:add("achievements.menu", widget.getChecked("trophy"))
+  local checked = widget.getChecked("trophy")
+  SlideWidgets:add("achievements.menu", checked)
+  SlideWidgets:add("achievementCounter.label", checked)
+  updateCounter()
 end
 
 function update(dt)
@@ -38,6 +43,7 @@ function update(dt)
 
   local unlocks = Achievements:pullUnlocks()
   if #unlocks > 0 then
+    updateCounter()
     for i, v in ipairs(unlocks) do
       updateAchievementListItem(v)
       Notifications:addQueue(v.title, v.description, v.icon, i == 1)
@@ -68,5 +74,12 @@ function updateAchievementListItem(ach)
 end
 
 function trophyCheckbox()
-  SlideWidgets:setState("achievements.menu", widget.getChecked("trophy"))
+  local checked = widget.getChecked("trophy")
+  SlideWidgets:setState("achievements.menu", checked)
+  SlideWidgets:setState("achievementCounter.label", checked)
+end
+
+function updateCounter()
+  local t = fmt("^shadow;%s/%s", Achievements.unlockedCount, Achievements.totalCount)
+  widget.setText("achievementCounter.label", t)
 end
