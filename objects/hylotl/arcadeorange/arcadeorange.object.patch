@@ -1,0 +1,13 @@
+[
+  { "op": "add", "path": "/interactAction", "value": "ScriptPane" },
+  { "op": "add", "path": "/interactData", "value": "/pat/snakerta/srta.config" },
+
+  { "op": "replace", "path": "/description", "value": "This machine runs a game called 'Snake: Road to apple'." },
+  { "op": "replace", "path": "/apexDescription", "value": "Snake: Road to apple is a game about eating apples, earn points. I love apples!" },
+  { "op": "replace", "path": "/avianDescription", "value": "Earn a maximum of points in Snake: Road to apple is all about honing your reflexes." },
+  { "op": "replace", "path": "/floranDescription", "value": "Game about eating apples, earn points. Makesss Floran hungry." },
+  { "op": "replace", "path": "/glitchDescription", "value": "Entertained. Something about the exciting task of eating apples in order to earn a maximum of points is quite addictive. 10/10." },
+  { "op": "replace", "path": "/humanDescription", "value": "Snake: Road to apple. A game about eating apples, earn points! It's oddly compelling." },
+  { "op": "replace", "path": "/hylotlDescription", "value": "Snake: Road to apple is a good game for keeping young children eating apples and earn points." },
+  { "op": "replace", "path": "/novakidDescription", "value": "This here's a game called Snake: Road to apple. Why pretend to eat apples, earn points? Why?" }
+]
