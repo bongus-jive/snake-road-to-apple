@@ -1,3 +1,12 @@
 {
-  "includes": [ "QuickbarMini", "StardustLib" ]
+  "author" : "patman",
+  "description" : "the greatest game of 2017 ported to starbound\n\nplay it at the vanilla orange arcade machine\nor open it from quickbar\n\n",
+  "friendlyName" : "Snake: Road to apple",
+  "includes" : ["QuickbarMini", "StardustLib"],
+  "link" : "https://steamcommunity.com/sharedfiles/filedetails/?id=3867649925",
+  "name" : "pat_snakerta",
+  "steamContentId" : "3867649925",
+  "steamDescription" : "[h1]the greatest game of 2017 ported to starbound[/h1]\nunlock all 3,000 achievements\n\nplay it at the vanilla orange arcade machine\nor open it from quickbar\n\n[hr][/hr]\njoin brongus:\nhttps://discord.gg/GdsQSgV\n\ngibhut:\nhttps://github.com/bongus-jive/snake-road-to-apple\n\nthe game:\nhttps://store.steampowered.com/app/731230/Snake_Road_to_apple/\n",
+  "tags" : "Miscellaneous|User Interface",
+  "version" : "1.0"
 }
